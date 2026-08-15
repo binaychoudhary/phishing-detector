@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Home | AI Phishing Detection{% endblock %}
+
+{% block content %}
+<section class="hero-section text-white">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-7 fade-in-up">
+                <h1 class="display-5 fw-bold mb-3">AI-Driven Phishing Email Detection Using NLP</h1>
+                <p class="lead mb-4">
+                    A smart, machine-learning powered web application that analyzes email content
+                    and instantly tells you whether it is <strong>Phishing</strong> or
+                    <strong>Legitimate</strong> — helping you stay safe from online scams.
+                </p>
+                <a href="{{ url_for('detector') }}" class="btn btn-lg btn-warning fw-bold px-4 shadow">
+                    <i class="bi bi-search me-2"></i>Start Detection
+                </a>
+            </div>
+            <div class="col-lg-5 text-center d-none d-lg-block fade-in-up">
+                <i class="bi bi-shield-check display-1 hero-icon"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="text-center fw-bold mb-5 section-title">Key Features</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center p-4">
+                <i class="bi bi-cpu display-5 mb-3 text-primary"></i>
+                <h5 class="fw-bold">NLP Powered Analysis</h5>
+                <p class="text-muted mb-0">Uses Natural Language Processing to clean and understand email text before classification.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center p-4">
+                <i class="bi bi-graph-up-arrow display-5 mb-3 text-primary"></i>
+                <h5 class="fw-bold">Machine Learning Models</h5>
+                <p class="text-muted mb-0">Compares Logistic Regression, Naive Bayes and Random Forest to pick the best performer.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center p-4">
+                <i class="bi bi-file-earmark-pdf display-5 mb-3 text-primary"></i>
+                <h5 class="fw-bold">Instant PDF Reports</h5>
+                <p class="text-muted mb-0">Automatically generates a downloadable PDF report for every email you analyze.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5 section-title">Technology Stack</h2>
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+                <div class="tech-badge"><i class="bi bi-filetype-html"></i><span>HTML5</span></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-badge"><i class="bi bi-bootstrap-fill"></i><span>Bootstrap 5</span></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-badge"><i class="bi bi-filetype-py"></i><span>Python / Flask</span></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-badge"><i class="bi bi-diagram-3"></i><span>Scikit-learn</span></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-badge"><i class="bi bi-table"></i><span>Pandas / NumPy</span></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-badge"><i class="bi bi-chat-square-text"></i><span>NLTK</span></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-badge"><i class="bi bi-bar-chart-line"></i><span>Matplotlib</span></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-badge"><i class="bi bi-palette"></i><span>Seaborn</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

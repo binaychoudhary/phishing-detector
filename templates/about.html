@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}About | AI Phishing Detection{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h2 class="fw-bold mb-4 section-title">About This Project</h2>
+
+    <div class="card p-4 mb-4 shadow-sm">
+        <p>
+            Phishing emails are one of the most common cyber-attack techniques used to steal
+            sensitive information such as passwords, credit card numbers, and personal data.
+            This project, <strong>AI-Driven Phishing Email Detection Using NLP</strong>, applies
+            Natural Language Processing and Machine Learning techniques to automatically
+            classify emails as <strong>Phishing</strong> or <strong>Legitimate</strong>.
+        </p>
+        <p class="mb-0">
+            The system cleans and processes raw email text, extracts meaningful features using
+            TF-IDF vectorization, and applies trained classification models to detect suspicious
+            patterns commonly found in phishing emails - such as urgency, fake links, and requests
+            for personal information.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 p-4 shadow-sm">
+                <h5 class="fw-bold"><i class="bi bi-bullseye text-primary me-2"></i>Objective</h5>
+                <p class="text-muted mb-0">
+                    To build a simple, accurate, and easy-to-use web application capable of
+                    detecting phishing emails using classical machine learning and NLP techniques,
+                    suitable for academic demonstration.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 p-4 shadow-sm">
+                <h5 class="fw-bold"><i class="bi bi-gear-wide-connected text-primary me-2"></i>How It Works</h5>
+                <p class="text-muted mb-0">
+                    The email text is cleaned (HTML/punctuation removal, lowercasing, stopword
+                    removal, tokenization), converted into TF-IDF features, and passed through
+                    the best-performing trained model to generate a prediction and confidence score.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 p-4 shadow-sm">
+                <h5 class="fw-bold"><i class="bi bi-diagram-3-fill text-primary me-2"></i>Models Used</h5>
+                <ul class="text-muted mb-0">
+                    <li>Logistic Regression</li>
+                    <li>Naive Bayes</li>
+                    <li>Random Forest</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 p-4 shadow-sm">
+                <h5 class="fw-bold"><i class="bi bi-mortarboard-fill text-primary me-2"></i>Academic Use</h5>
+                <p class="text-muted mb-0">
+                    Designed as a B.Tech Minor Project, the system is intentionally kept
+                    simple and explainable, making it ideal for viva presentations and reports.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Email Detector | AI Phishing Detection{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h2 class="fw-bold mb-2 section-title">Email Detector</h2>
+    <p class="text-muted mb-4">Paste the full content of an email below and click Analyze to check whether it is phishing or legitimate.</p>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card p-4 shadow-sm">
+                <form method="POST" action="{{ url_for('detector') }}">
+                    <label for="email_text" class="form-label fw-bold">Paste Email Content</label>
+                    <textarea class="form-control mb-3" id="email_text" name="email_text" rows="12"
+                        placeholder="Paste the email subject and body here...">{{ request.form.get('email_text', '') }}</textarea>
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="bi bi-search me-2"></i>Analyze Email
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            {% if result %}
+                {% if result.error %}
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ result.error }}
+                    </div>
+                {% else %}
+                    <div class="card result-card p-4 shadow-sm {% if result.is_phishing %}border-danger{% else %}border-success{% endif %}">
+                        <div class="text-center mb-3">
+                            {% if result.is_phishing %}
+                                <i class="bi bi-shield-exclamation display-3 text-danger"></i>
+                                <h3 class="fw-bold text-danger mt-2">PHISHING</h3>
+                            {% else %}
+                                <i class="bi bi-shield-check display-3 text-success"></i>
+                                <h3 class="fw-bold text-success mt-2">LEGITIMATE</h3>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Confidence Score</label>
+                            <div class="progress" style="height: 22px;">
+                                <div class="progress-bar {% if result.is_phishing %}bg-danger{% else %}bg-success{% endif %}"
+                                     role="progressbar" style="width: {{ result.confidence }}%;">
+                                    {{ result.confidence }}%
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if result.suspicious_keywords %}
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Suspicious Keywords Found</label>
+                            <div>
+                                {% for kw in result.suspicious_keywords %}
+                                    <span class="badge bg-warning text-dark me-1 mb-1">{{ kw }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Recommendation</label>
+                            <p class="mb-0">{{ result.recommendation }}</p>
+                        </div>
+
+                        <p class="small text-muted mb-3">Analyzed on {{ result.timestamp }}</p>
+
+                        <a href="{{ url_for('download_report', filename=result.report_filename) }}"
+                           class="btn btn-outline-secondary">
+                            <i class="bi bi-file-earmark-arrow-down me-2"></i>Download PDF Report
+                        </a>
+                    </div>
+                {% endif %}
+            {% else %}
+                <div class="card p-4 shadow-sm h-100 d-flex align-items-center justify-content-center text-center text-muted">
+                    <i class="bi bi-envelope-paper display-4 mb-3"></i>
+                    <p class="mb-0">Analysis results will appear here after you submit an email.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,138 @@
+/* ==========================================================================
+   AI Phishing Email Detection - Custom Styles
+   ========================================================================== */
+
+:root {
+    --primary-color: #1a237e;
+    --secondary-color: #3949ab;
+    --accent-color: #f72585;
+    --light-bg: #f5f7fb;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--light-bg);
+    color: #2b2d42;
+}
+
+/* Navbar */
+.custom-navbar {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    margin: 0 0.4rem;
+    transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+    color: #ffd60a !important;
+}
+
+/* Hero section */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}
+
+.hero-icon {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Section titles */
+.section-title {
+    position: relative;
+    color: var(--primary-color);
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    background: var(--accent-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Feature cards */
+.feature-card {
+    border: none;
+    border-radius: 14px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(26, 35, 126, 0.15);
+}
+
+/* Tech badges */
+.tech-badge {
+    background: white;
+    border-radius: 12px;
+    padding: 1.2rem 0.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform 0.2s ease;
+}
+
+.tech-badge:hover {
+    transform: scale(1.05);
+}
+
+.tech-badge i {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.tech-badge span {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Cards general */
+.card {
+    border-radius: 14px;
+}
+
+/* Result card */
+.result-card {
+    border-width: 2px;
+    animation: fadeInUp 0.5s ease both;
+}
+
+/* Footer */
+.custom-footer {
+    background-color: #1a1c2e;
+    color: #f5f7fb;
+}
+
+/* Textarea */
+textarea.form-control {
+    resize: vertical;
+    min-height: 220px;
+}
+
+/* Table */
+.table thead th {
+    font-weight: 600;
+}

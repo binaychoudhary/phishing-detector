@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Model Performance | AI Phishing Detection{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h2 class="fw-bold mb-2 section-title">Model Performance</h2>
+    <p class="text-muted mb-4">Comparison of the three trained machine learning models on the test dataset.</p>
+
+    {% if metrics %}
+        <div class="table-responsive mb-5">
+            <table class="table table-bordered table-hover align-middle bg-white shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1 Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, m in metrics.items() %}
+                    <tr {% if name == best_model %}class="table-success"{% endif %}>
+                        <td class="fw-bold">
+                            {{ name }}
+                            {% if name == best_model %}
+                                <span class="badge bg-success ms-2">Best Model</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ "%.2f"|format(m.accuracy * 100) }}%</td>
+                        <td>{{ "%.2f"|format(m.precision * 100) }}%</td>
+                        <td>{{ "%.2f"|format(m.recall * 100) }}%</td>
+                        <td>{{ "%.2f"|format(m.f1_score * 100) }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card p-3 shadow-sm">
+                    <h5 class="fw-bold text-center mb-3">Confusion Matrices</h5>
+                    <img src="{{ url_for('static', filename='images/confusion_matrices.png') }}"
+                         class="img-fluid rounded" alt="Confusion Matrices">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card p-3 shadow-sm">
+                    <h5 class="fw-bold text-center mb-3">Model Comparison Chart</h5>
+                    <img src="{{ url_for('static', filename='images/model_comparison.png') }}"
+                         class="img-fluid rounded" alt="Model Comparison Chart">
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            No performance metrics found. Please run <code>python train_models.py</code> first.
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

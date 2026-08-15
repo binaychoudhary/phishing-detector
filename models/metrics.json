@@ -1,0 +1,53 @@
+{
+    "best_model": "Random Forest",
+    "results": {
+        "Logistic Regression": {
+            "accuracy": 0.9895287958115183,
+            "precision": 0.9872698340531939,
+            "recall": 0.9940489814602884,
+            "f1_score": 0.9906478102189781,
+            "confusion_matrix": [
+                [
+                    3406,
+                    56
+                ],
+                [
+                    26,
+                    4343
+                ]
+            ]
+        },
+        "Naive Bayes": {
+            "accuracy": 0.9305324990422679,
+            "precision": 0.9966242534406647,
+            "recall": 0.878461890592813,
+            "f1_score": 0.9338199513381995,
+            "confusion_matrix": [
+                [
+                    3449,
+                    13
+                ],
+                [
+                    531,
+                    3838
+                ]
+            ]
+        },
+        "Random Forest": {
+            "accuracy": 0.9918273528285021,
+            "precision": 0.9917751884852639,
+            "recall": 0.9935912108033875,
+            "f1_score": 0.9926823690830093,
+            "confusion_matrix": [
+                [
+                    3426,
+                    36
+                ],
+                [
+                    28,
+                    4341
+                ]
+            ]
+        }
+    }
+}
